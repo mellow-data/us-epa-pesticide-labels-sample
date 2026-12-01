@@ -1,0 +1,114 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "US EPA PPLS Pesticide Label Rule",
+  "type": "object",
+  "properties": {
+    "record_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "epa_reg_no": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "product_name": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "registrant_name": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "registration_date": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "product_status": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "record_type": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "crop_site": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "target_pests_json": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "signal_word": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "rei_hours": {
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "phi_days": {
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "application_rates_json": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "active_ingredients_json": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "rotational_crop_restriction": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "tank_mix_notes": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "label_pdf_url": {
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  },
+  "required": [
+    "record_id",
+    "epa_reg_no",
+    "product_name"
+  ]
+}
