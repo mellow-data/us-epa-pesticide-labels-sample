@@ -6,7 +6,7 @@
 
 Sample of active US EPA registered pesticide products and parsed PPLS label compliance rules built from official EPA PPIS bulk registries and stamped master label PDFs.
 
-This repository contains a **25-row sample** (`data/sample.json`, `data/sample.jsonl`, `data/sample.csv`) exported from the live Mellow Data database (`4,257` indexed EPA PPLS rules; query `GET https://api.mellowdata.net/v1/health` for exact live counts).
+This repository contains a **25-row sample** (`data/sample.json`, `data/sample.jsonl`, `data/sample.csv`) exported from the live Mellow Data database (`9,244` indexed EPA PPLS rules; query `GET https://api.mellowdata.net/v1/health` for exact live counts).
 
 ## Common Use Cases
 
