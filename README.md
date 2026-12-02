@@ -1,12 +1,12 @@
 <p align="center">
-  <img src="https://raw.githubusercontent.com/mellow-data/mellow-data-mcp/main/assets/logo.png" alt="Mellow Data logo" width="72" height="72">
+  <img src="https://mellowdata.net/logo.png" alt="Mellow Data logo" width="72" height="72">
 </p>
 
 # US EPA Pesticide Labels & Crop Compliance Rules Sample Dataset
 
 Sample of active US EPA registered pesticide products and parsed PPLS label compliance rules built from official EPA PPIS bulk registries and stamped master label PDFs.
 
-This repository contains a **25-row sample** (`data/sample.json`, `data/sample.jsonl`, `data/sample.csv`) exported directly from the live production database (**16,069 rules** as of 2026-12-01, updated weekly).
+This repository contains a **25-row sample** (`data/sample.json`, `data/sample.jsonl`, `data/sample.csv`) exported from the live Mellow Data database (`4,257` indexed EPA PPLS rules; query `GET https://api.mellowdata.net/v1/health` for exact live counts).
 
 ## Common Use Cases
 
@@ -30,33 +30,34 @@ See `schema/record.schema.json` (JSON Schema Draft-07) for the full record contr
 | 100-1700 | Vibrance Total | SYNGENTA CROP PROTECTION, LLC | BEANS (ADZUKI) (SEED TREATMENT) | CAUTION | 48 |
 | 100-1700 | Vibrance Total | SYNGENTA CROP PROTECTION, LLC | BEANS (KIDNEY) (SEED TREATMENT) | CAUTION | 48 |
 
-## Query the Full Live Dataset (16,069 Rules)
+## Query the Full Live Dataset
 
-No API key is required for 5-row preview queries over REST or Remote MCP.
-
-### REST API
+Check live row counts and status (no key required):
 
 ```bash
-curl -s "https://mellow-edge-api.seris-omarchakib.workers.dev/v1/epa-labels?crop_site=corn&limit=5"
+curl -s "https://api.mellowdata.net/v1/health"
 ```
 
-Pass an API key in `X-API-Key` for up to 100 rows per request:
+Query EPA pesticide label rules over REST with an API key (`X-API-Key` or `Authorization: Bearer`):
 
 ```bash
 curl -s -H "X-API-Key: YOUR_API_KEY" \
-  "https://mellow-edge-api.seris-omarchakib.workers.dev/v1/epa-labels?signal_word=CAUTION&max_rei_hours=12&limit=50"
+  "https://api.mellowdata.net/v1/epa-labels?signal_word=CAUTION&max_rei_hours=12&limit=50"
 ```
 
 ### Remote MCP (`io.github.mellow-data/mellow-data-mcp`)
 
-Published in the Official MCP Registry as `io.github.mellow-data/mellow-data-mcp` ([mellow-data/mellow-data-mcp](https://github.com/mellow-data/mellow-data-mcp)). Use tool `search_epa_pesticide_labels` from Claude Desktop, Cursor, or VS Code:
+Published in the Official MCP Registry as `io.github.mellow-data/mellow-data-mcp` ([mellow-data/mellow-data-mcp](https://github.com/mellow-data/mellow-data-mcp)). Connect Claude Desktop, Cursor, or VS Code and call `search_epa_pesticide_labels`:
 
 ```json
 {
   "mcpServers": {
     "mellow-data": {
       "type": "http",
-      "url": "https://mellow-edge-api.seris-omarchakib.workers.dev/mcp"
+      "url": "https://api.mellowdata.net/mcp",
+      "headers": {
+        "X-API-Key": "YOUR_API_KEY"
+      }
     }
   }
 }
@@ -64,12 +65,11 @@ Published in the Official MCP Registry as `io.github.mellow-data/mellow-data-mcp
 
 ## Access & API Keys
 
-- **Live Portal & Interactive Inspector:** [mellow-data-portal.pages.dev](https://mellow-data-portal.pages.dev)
-- **Official MCP Server Repo:** [mellow-data/mellow-data-mcp](https://github.com/mellow-data/mellow-data-mcp) (`io.github.mellow-data/mellow-data-mcp`)
-- **OpenAPI 3.1 Spec:** [openapi.json](https://mellow-edge-api.seris-omarchakib.workers.dev/openapi.json)
-- **RapidAPI:** [Mellow Data on RapidAPI](https://rapidapi.com/ealncat/api/mellow-verified-b2b-and-regulatory-data)
-- **Zyla API Hub (`#15818`):** [Mellow Data on Zyla Hub](https://zylalabs.com/api-marketplace/company+data/mellow+verified+industrial+regulatory+b2b+data+api/15818)
-- **API.market (`mellow-data-api`):** [Mellow Data on API.market](https://api.market/store/mellow-data)
+- Live Portal & Docs: [mellowdata.net](https://mellowdata.net)
+- Official MCP Server Repo: [mellow-data/mellow-data-mcp](https://github.com/mellow-data/mellow-data-mcp)
+- OpenAPI 3.1 Spec: [api.mellowdata.net/openapi.json](https://api.mellowdata.net/openapi.json)
+- Marketplaces: [API.market](https://api.market/store/mellow-data) | [RapidAPI](https://rapidapi.com/ealncat/api/mellow-verified-b2b-and-regulatory-data) | [Zyla API Hub (#15818)](https://zylalabs.com/api-marketplace/company+data/mellow+verified+industrial+regulatory+b2b+data+api/15818) | [Apify Store](https://apify.com/mellowbot/us-epa-ppls-pesticide-label-rules)
+- Support: `hello@mellowdata.net`
 
 ## License
 
